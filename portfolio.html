@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amit Laxman Rai — CSE (AI) Undergraduate</title>
+  <link rel="stylesheet" href="portfolio.css" />
+</head>
+<body>
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <header class="navbar">
+    <button type="button" class="logo" data-route="home">
+      <span class="logo-dot"></span>ALR<span class="mono">/dev</span>
+    </button>
+
+    <nav class="nav-links" id="navLinks">
+      <button type="button" class="nav-link active" data-route="home">Home</button>
+      <button type="button" class="nav-link" data-route="projects">Projects</button>
+      <button type="button" class="nav-link" data-route="lab">Skills &amp; Lab</button>
+      <button type="button" class="nav-link" data-route="about">About</button>
+      <button type="button" class="nav-link" data-route="contact">Contact</button>
+    </nav>
+
+    <div class="nav-actions">
+      <button type="button" class="cmd-btn" id="openCmd" title="Quick Navigation (Ctrl/Cmd + K)">
+        <span>Ctrl+K</span>
+      </button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle Theme">Light</button>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu">Menu</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- PAGE 1: HOME -->
+    <section id="home" class="page active">
+      <div class="hero hero-split">
+        <div class="hero-text">
+          <div class="status-pill">
+            <span class="pulse"></span> B.Tech CSE (AI) • Vedam School of Technology, Pune
+          </div>
+          <h1>Building practical <span class="gradient-text">AI assistants</span>, automation &amp; software prototypes.</h1>
+          <p class="subtitle">
+            I'm <strong>Amit Laxman Rai</strong>, a first-year Computer Science &amp; Engineering (AI) undergraduate at Ajeenkya D. Y. Patil University focused on local LLMs, automation workflows, and real-world problem solving.
+          </p>
+          <div class="cta-group">
+            <button type="button" class="btn primary" data-route="projects">View Projects</button>
+            <button type="button" class="btn secondary" data-route="contact">Get in Touch</button>
+          </div>
+
+          <div class="terminal-card">
+            <div class="terminal-header">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+              <span class="mono terminal-title">amit@offline-lab ~ %</span>
+            </div>
+            <div class="terminal-body mono">
+              <div><span class="prompt">$</span> whoami</div>
+              <div class="output">amit laxman rai • ai projects • automation • technology entrepreneurship</div>
+              <div><span class="prompt">$</span> highlights --2026</div>
+              <div class="output" id="typingOutput"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-photo-wrap">
+          <img src="./Amit-photo.png" alt="Amit Laxman Rai" class="hero-photo" />
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: PROJECTS -->
+    <section id="projects" class="page">
+      <div class="page-header">
+        <h2>AI &amp; Software <span class="gradient-text">Projects</span></h2>
+        <p>Filter by domain and click any card for full details.</p>
+      </div>
+
+      <div class="filter-bar">
+        <button type="button" class="filter-btn active" data-filter="all">All</button>
+        <button type="button" class="filter-btn" data-filter="ai">AI &amp; Assistants</button>
+        <button type="button" class="filter-btn" data-filter="data">Data &amp; Bots</button>
+        <button type="button" class="filter-btn" data-filter="web">Web Tools</button>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid"></div>
+    </section>
+
+    <!-- PAGE 3: SKILLS & LAB -->
+    <section id="lab" class="page">
+      <div class="page-header">
+        <h2>Skills, <span class="gradient-text">Tools</span> &amp; Coursework</h2>
+        <p>Technical stack and academic foundations from my CV.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>Programming</h3>
+          <ul class="tag-list">
+            <li>Python</li>
+            <li>Java</li>
+            <li>C / C++</li>
+            <li>JavaScript</li>
+            <li>HTML / CSS</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>AI &amp; Software</h3>
+          <ul class="tag-list">
+            <li>Generative AI</li>
+            <li>Prompt Engineering</li>
+            <li>Local LLMs</li>
+            <li>APIs</li>
+            <li>Foundational ML</li>
+            <li>DSA</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Tools &amp; Platforms</h3>
+          <ul class="tag-list">
+            <li>VS Code</li>
+            <li>Git / GitHub</li>
+            <li>Docker</li>
+            <li>Ollama</li>
+            <li>Flowise</li>
+            <li>n8n</li>
+            <li>Google Colab</li>
+            <li>Linux</li>
+            <li>Canva</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>Core Strengths</h3>
+          <ul class="tag-list">
+            <li>AI-assisted development</li>
+            <li>Problem solving</li>
+            <li>Automation workflows</li>
+            <li>Team collaboration</li>
+            <li>Technical communication</li>
+          </ul>
+        </div>
+        <div class="card span-2">
+          <h3>Selected Coursework</h3>
+          <ul class="tag-list">
+            <li>Java Programming</li>
+            <li>Data Structures &amp; Algorithms</li>
+            <li>System and Web Basics</li>
+            <li>Mathematics for AI</li>
+            <li>Professional Communication</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card interactive-mood">
+        <h3>Interactive Build Prompt Roller</h3>
+        <p>Roll a fresh automation or AI prototype idea aligned with your current stack.</p>
+        <div class="idea-box mono" id="ideaBox">Click below to generate a prototype idea...</div>
+        <button type="button" class="btn primary" id="generateIdea">Generate Idea</button>
+      </div>
+    </section>
+
+    <!-- PAGE 4: ABOUT -->
+    <section id="about" class="page">
+      <div class="page-header">
+        <h2>About, <span class="gradient-text">Education</span> &amp; Recognition</h2>
+        <p>Academics, hackathons, sports, and community work.</p>
+      </div>
+
+      <div class="about-layout">
+        <div class="card">
+          <div class="about-profile-header">
+            <img src="amit-photo.jpg" alt="Amit Laxman Rai" class="about-photo" />
+            <div>
+              <h3>Profile &amp; Education</h3>
+            </div>
+          </div>
+          <p>
+            First-year Computer Science &amp; Engineering (Artificial Intelligence) undergraduate building practical AI, automation, and software prototypes—focused on solving real-world problems and developing entrepreneurial products.
+          </p>
+          <div class="timeline">
+            <div class="timeline-item">
+              <span class="mono year">2030</span>
+              <div>
+                <strong>B.Tech — CSE (Artificial Intelligence)</strong>
+                <p>Vedam School of Technology, Pune • Ajeenkya D. Y. Patil University (Expected May 2030)</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <span class="mono year">2026</span>
+              <div>
+                <strong>Class XII — Maharashtra State Board</strong>
+                <p>71.0%</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <span class="mono year">2023</span>
+              <div>
+                <strong>Class X — CBSE</strong>
+                <p>92.2%</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Hackathons &amp; Recognition</h3>
+          <div class="timeline">
+            <div class="timeline-item">
+              <span class="mono year">2026</span>
+              <div>
+                <strong>Synapse 1.0 — Grand Finale Domain Finalist</strong>
+                <p>Two-person team; AI-for-automotive computer vision concept for driver state and alertness. Contributed to dataset prep, model architecture, and AI-assisted code.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <span class="mono year">2026</span>
+              <div>
+                <strong>KALADHARA 3.0 — Top 6 Overall Finalist</strong>
+                <p>Two-person team in an AI/data-science quiz competition with prompt-engineering rounds.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <span class="mono year">Award</span>
+              <div>
+                <strong>Merit-Based Scholarship Recipient</strong>
+                <p>Recognized for academic merit.</p>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="section-gap">Leadership &amp; Activities</h3>
+          <div class="timeline">
+            <div class="timeline-item">
+              <span class="mono year">Karate</span>
+              <div>
+                <strong>National &amp; State Medals</strong>
+                <p>National-level Gold in Kata (2017), Bronze in Kumite, and two state-level Silver medals.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <span class="mono year">2022</span>
+              <div>
+                <strong>Basketball</strong>
+                <p>School team vice-captain; reached interschool quarterfinals.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <span class="mono year">Community</span>
+              <div>
+                <strong>Childline India</strong>
+                <p>Three years of fundraising and awareness initiatives during middle school.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5: CONTACT -->
+    <section id="contact" class="page">
+      <div class="page-header">
+        <h2>Contact <span class="gradient-text">Card</span></h2>
+        <p>Saved locally in your browser (offline mode — nothing is sent over the network).</p>
+      </div>
+
+      <div class="contact-layout">
+        <form class="card contact-form" id="contactForm">
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" placeholder="Your name" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" rows="4" placeholder="Draft a note locally..." required></textarea>
+          </div>
+          <button type="submit" class="btn primary">Save Draft Locally</button>
+          <p class="form-status mono" id="formStatus"></p>
+        </form>
+
+        <div class="card contact-info">
+          <h3>Reference Details</h3>
+          <p class="muted-note">Pune, India</p>
+          <div class="info-list mono">
+            <div class="info-row"><span>Phone</span><strong>+91 8080495898</strong></div>
+            <div class="info-row"><span>Email</span><strong>amitlrai27@gmail.com</strong></div>
+            <div class="info-row"><span>LinkedIn</span><strong>linkedin.com/in/amitr27</strong></div>
+            <div class="info-row"><span>GitHub</span><strong>github.com/amit27-bit</strong></div>
+          </div>
+          <button type="button" class="btn secondary copy-btn" id="copyContact">Copy Contact Text</button>
+          <p class="form-status mono" id="copyStatus"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="cmd-modal" id="cmdModal">
+    <div class="cmd-box">
+      <input type="text" id="cmdInput" placeholder="Jump to page or toggle theme..." />
+      <ul class="cmd-list" id="cmdList"></ul>
+    </div>
+  </div>
+
+  <div class="cmd-modal" id="projectModal">
+    <div class="cmd-box modal-card">
+      <button type="button" class="close-modal" id="closeProjectModal">x</button>
+      <div id="projectModalContent"></div>
+    </div>
+  </div>
+
+  <footer class="footer mono">
+    <span>2026 Amit Laxman Rai • Pune, India • Offline Build</span>
+  </footer>
+
+  <script src="portfolio.js"></script>
+</body>
+</html>
