@@ -80,7 +80,32 @@ function navigateToPage() {
     menuToggle.classList.remove("open");
 
 
-    // Scroll to top
+    // Navigate to the latest journey milestone,
+// rather than showing the oldest milestone.
+
+if (currentPage === "journeys") {
+
+    const latestMilestone = document.querySelector(
+        "#journeys .journey-node.latest"
+    );
+
+    if (latestMilestone) {
+
+        setTimeout(() => {
+
+            latestMilestone.scrollIntoView({
+
+                behavior: "smooth",
+
+                block: "center"
+
+            });
+
+        }, 150);
+
+    }
+
+} else {
 
     window.scrollTo({
 
@@ -89,6 +114,8 @@ function navigateToPage() {
         behavior: "smooth"
 
     });
+
+}
 
 }
 
@@ -315,5 +342,84 @@ document.querySelectorAll('a[href="#"]').forEach(link => {
         event.preventDefault();
 
     });
+
+});
+
+// ========================================
+// CAREER QUEST — INTERACTIVE MILESTONES
+// ========================================
+
+const questPopup = document.getElementById("questPopup");
+
+const questPopupTitle = document.getElementById("questPopupTitle");
+
+const questPopupDescription = document.getElementById(
+    "questPopupDescription"
+);
+
+const closeQuestPopup = document.getElementById("closeQuestPopup");
+
+const questPopupDone = document.getElementById("questPopupDone");
+
+
+// Open milestone popup
+
+document.querySelectorAll(
+    ".quest-node, .quest-chest"
+).forEach(node => {
+
+    node.addEventListener("click", () => {
+
+        questPopupTitle.textContent = node.dataset.title;
+
+        questPopupDescription.textContent =
+            node.dataset.description;
+
+        questPopup.classList.add("show");
+
+        document.body.style.overflow = "hidden";
+
+    });
+
+});
+
+
+// Close popup
+
+function closeQuest() {
+
+    questPopup.classList.remove("show");
+
+    document.body.style.overflow = "";
+
+}
+
+closeQuestPopup.addEventListener("click", closeQuest);
+
+questPopupDone.addEventListener("click", closeQuest);
+
+
+// Close when clicking outside popup
+
+questPopup.addEventListener("click", event => {
+
+    if (event.target === questPopup) {
+
+        closeQuest();
+
+    }
+
+});
+
+
+// Close using Escape key
+
+document.addEventListener("keydown", event => {
+
+    if (event.key === "Escape") {
+
+        closeQuest();
+
+    }
 
 });

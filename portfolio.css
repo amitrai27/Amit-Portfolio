@@ -1464,3 +1464,351 @@ main {
     }
 
 }
+
+/* ========================================
+   CAREER QUEST — DUOLINGO STYLE MAP
+======================================== */
+
+#journeys {
+    background: #131f25;
+    min-height: 100vh;
+    overflow: hidden;
+    padding-bottom: 80px;
+}
+
+.quest-header {
+    padding-top: 85px;
+    padding-bottom: 45px;
+}
+
+.quest-header h1 {
+    font-size: clamp(45px, 7vw, 75px);
+    letter-spacing: -4px;
+    margin-top: 20px;
+}
+
+.quest-header p {
+    color: #9cabb1;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.quest-map {
+    width: min(700px, 100%);
+    margin: 0 auto;
+    position: relative;
+    padding: 20px 20px 80px;
+}
+
+/* Winding road */
+
+.quest-route {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.quest-route path {
+    fill: none;
+    stroke: #35454b;
+    stroke-width: 12;
+    stroke-linecap: round;
+    stroke-dasharray: 5 17;
+}
+
+/* Map rows */
+
+.quest-row {
+    position: relative;
+    z-index: 2;
+    height: 180px;
+    display: flex;
+    align-items: center;
+}
+
+.quest-left {
+    justify-content: flex-start;
+    padding-left: 17%;
+}
+
+.quest-right {
+    justify-content: flex-end;
+    padding-right: 17%;
+}
+
+.start-row {
+    height: 210px;
+    justify-content: center;
+    padding: 0;
+}
+
+/* Node wrappers */
+
+.quest-node-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+}
+
+.quest-node {
+    width: 92px;
+    height: 92px;
+    border: 8px solid #34464e;
+    border-radius: 50%;
+    background: #293b43;
+    color: #82969d;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 9px 0 #1c2b30;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.node-symbol {
+    font-size: 35px;
+}
+
+.quest-node:hover {
+    transform: translateY(-6px);
+}
+
+/* Starting node */
+
+.start-node {
+    width: 140px;
+    height: 140px;
+    background: #55cf00;
+    border: 10px solid #283d35;
+    color: white;
+    box-shadow:
+        0 0 0 8px #55cf00,
+        0 10px 0 #263d2a;
+}
+
+.start-node .node-symbol {
+    font-size: 55px;
+}
+
+.start-row .quest-node-wrapper::before {
+    content: "START";
+    position: absolute;
+    top: -65px;
+    background: #19272c;
+    color: #55cf00;
+    border: 3px solid #394b50;
+    border-radius: 13px;
+    padding: 12px 27px;
+    font-weight: 800;
+    font-size: 17px;
+    letter-spacing: 2px;
+}
+
+/* Completed milestones */
+
+.quest-node.unlocked {
+    background: #55cf00;
+    border-color: #2f8730;
+    color: white;
+    box-shadow:
+        0 8px 0 #23652b,
+        0 0 20px rgba(85,207,0,0.12);
+}
+
+/* Current milestone */
+
+.quest-node.current-node {
+    background: #55cf00;
+    border-color: #d0ffad;
+    color: white;
+    box-shadow:
+        0 0 0 8px #55cf00,
+        0 10px 0 #23652b;
+    animation: currentQuestPulse 2s infinite;
+}
+
+@keyframes currentQuestPulse {
+    0%, 100% {
+        box-shadow: 0 0 0 7px #55cf00, 0 10px 0 #23652b;
+    }
+    50% {
+        box-shadow: 0 0 0 13px rgba(85,207,0,0.2), 0 10px 0 #23652b;
+    }
+}
+
+/* Captions */
+
+.node-caption {
+    color: #aab8bd;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-align: center;
+    max-width: 150px;
+}
+
+.quest-label {
+    color: #55cf00;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.current-label {
+    color: #55cf00;
+}
+
+/* Reward chests */
+
+.quest-chest {
+    width: 105px;
+    height: 95px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 65px;
+    filter: grayscale(0.8);
+    opacity: 0.65;
+    transition: 0.3s;
+}
+
+.quest-chest:hover {
+    filter: grayscale(0);
+    opacity: 1;
+    transform: scale(1.15);
+}
+
+/* Future section */
+
+.quest-ending {
+    text-align: center;
+    padding: 70px 20px 30px;
+    position: relative;
+    z-index: 2;
+}
+
+.future-star {
+    font-size: 55px;
+    color: #55cf00;
+    margin-bottom: 20px;
+}
+
+.quest-ending span {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #55cf00;
+}
+
+.quest-ending h2 {
+    font-size: 32px;
+    margin: 15px 0;
+}
+
+.quest-ending p {
+    color: #9cabb1;
+    font-size: 13px;
+}
+
+/* Popup */
+
+.quest-popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 5000;
+    background: rgba(0,0,0,0.8);
+    backdrop-filter: blur(8px);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.quest-popup.show {
+    display: flex;
+}
+
+.quest-popup-card {
+    width: min(430px, 100%);
+    padding: 35px;
+    background: #1b2a30;
+    border: 2px solid #3c5358;
+    border-radius: 17px;
+    position: relative;
+    animation: pageAppear 0.3s ease;
+}
+
+.quest-popup-card h2 {
+    font-size: 26px;
+    margin: 25px 0 15px;
+}
+
+.quest-popup-card p {
+    color: #aab8bd;
+    line-height: 1.9;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.quest-popup-close {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+
+    .quest-map {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .quest-row {
+        height: 155px;
+    }
+
+    .quest-left {
+        padding-left: 10%;
+    }
+
+    .quest-right {
+        padding-right: 10%;
+    }
+
+    .quest-node {
+        width: 76px;
+        height: 76px;
+        border-width: 7px;
+    }
+
+    .start-node {
+        width: 115px;
+        height: 115px;
+    }
+
+    .quest-chest {
+        font-size: 55px;
+    }
+
+    .node-caption {
+        font-size: 9px;
+    }
+
+    .quest-route path {
+        stroke-width: 9;
+        stroke-dasharray: 4 15;
+    }
+
+}
