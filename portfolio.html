@@ -3,13 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Amit Laxman Rai — AI & Software Developer, Technology Enthusiast and Computer Science Undergraduate.">
+    <meta name="description" content="Amit Laxman Rai is a B.Tech CSE (AI) student in Pune building practical AI, automation and software projects. Open to AI and software internships in Pune or remote.">
     <meta name="author" content="Amit Laxman Rai">
-    <title>Amit Rai | Personal Portfolio</title>
+    <meta name="theme-color" content="#080b12">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Amit Rai | AI & Software Developer">
+    <meta property="og:description" content="B.Tech CSE (AI) student building practical AI, automation and software projects. Open to AI and software internships in Pune or remote.">
+    <meta property="og:image" content="./Amit-photo.png">
+    <meta property="og:image:alt" content="Portrait of Amit Laxman Rai">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Amit Rai | AI & Software Developer">
+    <meta name="twitter:description" content="B.Tech CSE (AI) student building practical AI, automation and software projects.">
+    <meta name="twitter:image" content="./Amit-photo.png">
+    <title>Amit Rai | AI & Software Developer</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&display=swap">
     <link rel="stylesheet" href="portfolio.css">
 </head>
 
 <body>
+
+    <a class="skip-link" href="#home">Skip to main content</a>
 
     <div class="page-loader" id="loader">
         <div class="loader-logo">AR<span>.</span></div>
@@ -18,7 +34,7 @@
     <header class="navbar">
         <a href="#home" class="logo">AMIT<span>.</span></a>
 
-        <nav class="nav-links" id="navLinks">
+        <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
             <a href="#home" class="nav-link active">Home</a>
             <a href="#about" class="nav-link">About</a>
             <a href="#projects" class="nav-link">Projects</a>
@@ -30,7 +46,7 @@
 
         <a href="#contact" class="nav-cta">Let's Connect <span>↗</span></a>
 
-        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-controls="navLinks" aria-expanded="false">
             <span></span>
             <span></span>
         </button>
@@ -41,7 +57,7 @@
 
         <!-- HOME PAGE -->
 
-        <section class="page active" id="home">
+        <section class="page active" id="home" tabindex="-1">
 
             <div class="hero section-container">
 
@@ -49,7 +65,7 @@
 
                     <div class="availability">
                         <span class="availability-dot"></span>
-                        OPEN TO OPPORTUNITIES
+                        OPEN TO AI / SOFTWARE INTERNSHIPS · PUNE / REMOTE
                     </div>
 
                     <p class="eyebrow">HELLO, WORLD. I'M</p>
@@ -76,6 +92,10 @@
                             Explore My Work <span>↗</span>
                         </a>
 
+                        <a href="./Amit_Rai_Resume.pdf" class="button resume-button" download="Amit_Rai_Resume.pdf" aria-label="Download Amit Rai resume as PDF">
+                            Download Resume <span aria-hidden="true">↓</span>
+                        </a>
+
                         <a href="#contact" class="button secondary-button">
                             Get In Touch
                         </a>
@@ -84,6 +104,7 @@
                     <div class="social-links">
                         <a href="https://github.com/amit27-bit" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
                         <a href="https://linkedin.com/in/amitr27" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+                        <a href="https://leetcode.com/u/9Bq7Dewv50/" target="_blank" rel="noopener noreferrer">LeetCode ↗</a>
                         <a href="mailto:amitlrai27@gmail.com">Email ↗</a>
                     </div>
 
@@ -102,7 +123,10 @@
                         </div>
 
                         <div class="profile-avatar">
-                            <img src="./Amit-photo.png" alt="Amit Laxman Rai">
+                            <picture>
+                                <source srcset="./Amit-photo.webp" type="image/webp">
+                                <img src="./Amit-photo.png" alt="Amit Laxman Rai" width="500" height="500" decoding="async" fetchpriority="high">
+                            </picture>
                         </div>
 
                         <h3>AMIT RAI</h3>
@@ -135,7 +159,7 @@
 
                         <div class="profile-card-bottom">
                             <span>BUILDING THE FUTURE.</span>
-                            <span>01 / 06</span>
+                            <span>01 / 07</span>
                         </div>
 
                     </div>
@@ -148,6 +172,13 @@
 
             </div>
 
+
+            <div class="proof-strip section-container" aria-label="Selected proof of work">
+                <span>Synapse 1.0 Grand Finale Domain Finalist</span>
+                <span>KALADHARA 3.0 Top 6 Overall</span>
+                <span>Merit-Based Scholarship Recipient</span>
+                <span>Building Friday AI</span>
+            </div>
 
             <div class="stats-strip section-container">
 
@@ -162,8 +193,8 @@
                 </div>
 
                 <div class="stat-item">
-                    <h3>06<span>+</span></h3>
-                    <p>Programming Technologies</p>
+                    <h3 id="programmingCount">08</h3>
+                    <p>Programming Technologies in About</p>
                 </div>
 
                 <div class="stat-item">
@@ -197,11 +228,11 @@
 
         <!-- ABOUT PAGE -->
 
-        <section class="page" id="about">
+        <section class="page" id="about" aria-labelledby="aboutTitle">
 
             <div class="page-header section-container">
                 <span class="section-number">02 / ABOUT ME</span>
-                <h1>Beyond the <span class="gradient-text">code.</span></h1>
+                <h2 class="page-title" id="aboutTitle">Beyond the <span class="gradient-text">code.</span></h2>
                 <p>A little about who I am, what I do and what drives me.</p>
             </div>
 
@@ -277,33 +308,41 @@
                     <h2>My <span class="gradient-text">toolkit.</span></h2>
                 </div>
 
+                <p class="skills-note">
+                    “Comfortable” means used in coursework or projects.
+                    “Currently learning” means I am actively building proficiency.
+                </p>
+
                 <div class="skills-grid">
 
                     <div class="skill-card">
                         <span class="skill-icon">⌘</span>
-                        <h3>Programming</h3>
+                        <h3>Comfortable</h3>
                         <div class="skill-tags">
-                            <span>Python</span>
-                            <span>Java</span>
-                            <span>C</span>
-                            <span>C++</span>
-                            <span>JavaScript</span>
-                            <span>HTML</span>
-                            <span>CSS</span>
+                            <span data-programming="true">Python</span>
+                            <span data-programming="true">Java</span>
+                            <span data-programming="true">HTML</span>
+                            <span data-programming="true">CSS</span>
+                            <span>Prompt Engineering</span>
+                            <span>Local LLMs</span>
+                            <span>APIs</span>
                         </div>
+                        <p class="skill-proof">Used in Friday AI, coursework and web projects.</p>
                     </div>
 
                     <div class="skill-card">
                         <span class="skill-icon">◈</span>
-                        <h3>AI & Software</h3>
+                        <h3>Currently Learning</h3>
                         <div class="skill-tags">
+                            <span data-programming="true">C</span>
+                            <span data-programming="true">C++</span>
+                            <span data-programming="true">JavaScript</span>
+                            <span data-programming="true">Go</span>
                             <span>Generative AI</span>
-                            <span>Prompt Engineering</span>
-                            <span>Local LLMs</span>
-                            <span>APIs</span>
                             <span>Foundational ML</span>
                             <span>DSA</span>
                         </div>
+                        <p class="skill-proof">Building depth through coursework, DSA practice and prototypes.</p>
                     </div>
 
                     <div class="skill-card">
@@ -311,6 +350,7 @@
                         <h3>Development Tools</h3>
                         <div class="skill-tags">
                             <span>VS Code</span>
+                            <span>Antigravity</span>
                             <span>Git</span>
                             <span>GitHub</span>
                             <span>Docker</span>
@@ -321,6 +361,7 @@
                             <span>Linux</span>
                             <span>Canva</span>
                         </div>
+                        <p class="skill-proof">Used for building, version control, local models and automation.</p>
                     </div>
 
                 </div>
@@ -332,11 +373,11 @@
 
         <!-- PROJECTS PAGE -->
 
-        <section class="page" id="projects">
+        <section class="page" id="projects" aria-labelledby="projectsTitle">
 
             <div class="page-header section-container">
                 <span class="section-number">03 / SELECTED WORK</span>
-                <h1>Ideas into <span class="gradient-text">reality.</span></h1>
+                <h2 class="page-title" id="projectsTitle">Ideas into <span class="gradient-text">reality.</span></h2>
                 <p>Projects, experiments and technology I'm working on.</p>
             </div>
 
@@ -459,6 +500,36 @@
             </div>
 
 
+            <div class="open-source section-container" aria-labelledby="openSourceTitle">
+                <div class="section-heading">
+                    <span class="section-number">OPEN SOURCE JOURNEY</span>
+                    <h2 id="openSourceTitle">Learning in <span class="gradient-text">public.</span></h2>
+                    <p class="open-source-intro">
+                        I am exploring established open-source codebases, joining maintainer discussions
+                        and preparing review-ready contributions. Merged external pull requests will be
+                        listed here as they land.
+                    </p>
+                </div>
+
+                <div class="open-source-grid">
+                    <article class="open-source-card">
+                        <span>SUGAR LABS</span>
+                        <h3>Education technology</h3>
+                        <p>Community member investigating Sugarizer issues and learning the contribution workflow.</p>
+                    </article>
+                    <article class="open-source-card">
+                        <span>CIRCUITVERSE</span>
+                        <h3>Digital circuit simulation</h3>
+                        <p>Community member studying performance-related issues in the Rails codebase.</p>
+                    </article>
+                    <article class="open-source-card">
+                        <span>OPENVINO</span>
+                        <h3>AI inference tooling</h3>
+                        <p>Exploring notebook and retrieval experiments around local AI workflows.</p>
+                    </article>
+                </div>
+            </div>
+
             <div class="project-note section-container">
                 <span>+</span>
                 <p>
@@ -472,11 +543,11 @@
 
         <!-- ACHIEVEMENTS PAGE -->
 
-        <section class="page" id="achievements">
+        <section class="page" id="achievements" aria-labelledby="achievementsTitle">
 
             <div class="page-header section-container">
                 <span class="section-number">04 / RECOGNITION</span>
-                <h1>Milestones & <span class="gradient-text">achievements.</span></h1>
+                <h2 class="page-title" id="achievementsTitle">Milestones & <span class="gradient-text">achievements.</span></h2>
                 <p>Experiences, competitions and accomplishments along the way.</p>
             </div>
 
@@ -636,11 +707,11 @@
 
         <!-- EDUCATION PAGE -->
 
-        <section class="page" id="education">
+        <section class="page" id="education" aria-labelledby="educationTitle">
 
             <div class="page-header section-container">
                 <span class="section-number">05 / ACADEMIC JOURNEY</span>
-                <h1>Learning to <span class="gradient-text">engineer.</span></h1>
+                <h2 class="page-title" id="educationTitle">Learning to <span class="gradient-text">engineer.</span></h2>
                 <p>My academic foundation and ongoing education.</p>
             </div>
 
@@ -711,16 +782,134 @@
             <div class="coursework section-container">
 
                 <div class="section-heading">
-                    <span class="section-number">SELECTED COURSEWORK</span>
+                    <span class="section-number">FOUR-YEAR COURSEWORK</span>
                     <h2>Academic <span class="gradient-text">foundation.</span></h2>
+                    <p class="coursework-note">
+                        Vedam CS &amp; AI programme curriculum across eight semesters.
+                        Year 1 is in progress. Years 2–4 are planned coursework and are collapsed by default.
+                        <a href="https://www.vedam.org/blogs/vedam-cs-ai-curriculum" target="_blank" rel="noopener noreferrer">Verified against Vedam’s published curriculum ↗</a>
+                    </p>
                 </div>
 
-                <div class="coursework-list">
-                    <span>Java Programming</span>
-                    <span>Data Structures & Algorithms</span>
-                    <span>System and Web Basics</span>
-                    <span>Mathematics for AI</span>
-                    <span>Professional Communication</span>
+                <div class="coursework-grid">
+
+                    <article class="coursework-year coursework-current">
+                        <div class="coursework-year-top">
+                            <span>YEAR 01</span>
+                            <strong>Foundations</strong>
+                        <span class="coursework-status current">IN PROGRESS</span></div>
+
+                        <div class="coursework-semester">
+                            <h3>Semester 1</h3>
+                            <div class="coursework-list">
+                                <span>Foundations of Programming (Java)</span>
+                                <span>Web Development I (HTML, CSS)</span>
+                                <span>System Basics (UNIX)</span>
+                                <span>Math for CS (Data Science)</span>
+                                <span>Learning How to Learn</span>
+                                <span>Professional Communication</span>
+                            </div>
+                        </div>
+
+                        <div class="coursework-semester">
+                            <h3>Semester 2</h3>
+                            <div class="coursework-list">
+                                <span>Data Structures and Algorithms I</span>
+                                <span>Web Development II (JavaScript)</span>
+                                <span>Python</span>
+                                <span>Probability &amp; Statistics</span>
+                                <span>Soft Skills 101</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <details class="coursework-year coursework-planned">
+                        <summary class="coursework-year-top">
+                            <span>YEAR 02</span>
+                            <strong>Full-Stack &amp; AI Foundations</strong>
+                        <span class="coursework-status planned">PLANNED · EXPAND</span></summary>
+
+                        <div class="coursework-semester">
+                            <h3>Semester 3</h3>
+                            <div class="coursework-list">
+                                <span>Analysis &amp; Design of Algorithms</span>
+                                <span>Web Development III (MERN Stack)</span>
+                                <span>System Design (LLD + OOPs with Java)</span>
+                                <span>Introduction to Machine Learning</span>
+                                <span>DBMS</span>
+                                <span>First Principles Thinking</span>
+                            </div>
+                        </div>
+
+                        <div class="coursework-semester">
+                            <h3>Semester 4</h3>
+                            <div class="coursework-list">
+                                <span>Theory of Computation</span>
+                                <span>Advanced Java with Spring Boot</span>
+                                <span>System Design (HLD)</span>
+                                <span>Advanced Machine Learning</span>
+                                <span>Operating Systems</span>
+                                <span>Product Management for Techies</span>
+                            </div>
+                        </div>
+                    </details>
+
+                    <details class="coursework-year coursework-planned">
+                        <summary class="coursework-year-top">
+                            <span>YEAR 03</span>
+                            <strong>Advanced AI &amp; Specialisation</strong>
+                        <span class="coursework-status planned">PLANNED · EXPAND</span></summary>
+
+                        <div class="coursework-semester">
+                            <h3>Semester 5</h3>
+                            <div class="coursework-list">
+                                <span>Compiler Design</span>
+                                <span>Elective I</span>
+                                <span>Deep Learning</span>
+                                <span>Computer Networks</span>
+                                <span>Starting a Tech Business Venture</span>
+                            </div>
+                        </div>
+
+                        <div class="coursework-semester">
+                            <h3>Semester 6</h3>
+                            <div class="coursework-list">
+                                <span>Software Engineering</span>
+                                <span>Elective II</span>
+                                <span>NLP</span>
+                                <span>Computer Architecture</span>
+                                <span>Capstone Project</span>
+                            </div>
+                        </div>
+
+                        <p class="coursework-electives">
+                            Elective tracks: Blockchain &amp; Cybersecurity · DevOps &amp; Cloud · Robotics
+                        </p>
+                    </details>
+
+                    <details class="coursework-year coursework-planned">
+                        <summary class="coursework-year-top">
+                            <span>YEAR 04</span>
+                            <strong>Industry &amp; Launch</strong>
+                        <span class="coursework-status planned">PLANNED · EXPAND</span></summary>
+
+                        <div class="coursework-semester">
+                            <h3>Semester 7</h3>
+                            <div class="coursework-list">
+                                <span>Mandatory 6-Month Paid Internship</span>
+                                <span>Placements</span>
+                            </div>
+                        </div>
+
+                        <div class="coursework-semester">
+                            <h3>Semester 8</h3>
+                            <div class="coursework-list">
+                                <span>Optional Internship or Project Work</span>
+                                <span>Placements</span>
+                            </div>
+                        </div>
+                    </details>
+
                 </div>
 
             </div>
@@ -728,12 +917,12 @@
         </section>
 
 
-        <section class="page" id="journeys">
+        <section class="page" id="journeys" aria-labelledby="journeysTitle">
     <div class="quest-header section-container">
         <span class="section-number">06 / CAREER QUEST</span>
-        <h1>My <span class="gradient-text">Journey.</span></h1>
+        <h2 class="page-title" id="journeysTitle">My <span class="gradient-text">Journey.</span></h2>
         <p>Every achievement unlocks another chapter.</p>
-        <div class="decade-selector" id="decadeSelector"></div>
+        <div class="decade-selector" id="decadeSelector" role="group" aria-label="Choose decade"></div>
         <div class="decade-label" id="decadeLabel"></div>
     </div>
     <div class="quest-map" id="questMap"></div>
@@ -743,9 +932,9 @@
         <h2>To be continued...</h2>
         <p>New milestones. New challenges. New possibilities.</p>
     </div>
-    <div class="year-overlay" id="yearOverlay">
-        <div class="year-panel">
-            <button class="year-close" id="yearClose" aria-label="Close">×</button>
+    <div class="year-overlay" id="yearOverlay" hidden>
+        <div class="year-panel" role="dialog" aria-modal="true" aria-labelledby="yearTitle" aria-describedby="yearKicker">
+            <button class="year-close" id="yearClose" type="button" aria-label="Close year milestones">×</button>
             <span class="section-number" id="yearKicker"></span>
             <h2 id="yearTitle"></h2>
             <div class="year-cards" id="yearCards"></div>
@@ -755,18 +944,18 @@
 
         <!-- CONTACT PAGE -->
 
-        <section class="page" id="contact">
+        <section class="page" id="contact" aria-labelledby="contactTitle">
 
             <div class="contact-container section-container">
 
                 <div class="contact-left">
 
-                    <span class="section-number">06 / GET IN TOUCH</span>
+                    <span class="section-number">07 / GET IN TOUCH</span>
 
-                    <h1>
+                    <h2 class="page-title contact-title" id="contactTitle">
                         Let's build<br>
                         something <span class="gradient-text">great.</span>
-                    </h1>
+                    </h2>
 
                     <p>
                         Interested in collaborating, discussing technology,
@@ -789,11 +978,6 @@
                     </div>
 
                     <div class="contact-detail">
-                        <span>PHONE</span>
-                        <a href="tel:+918080495898">+91 8080495898 ↗</a>
-                    </div>
-
-                    <div class="contact-detail">
                         <span>LOCATION</span>
                         <p>Pune, Maharashtra, India</p>
                     </div>
@@ -809,6 +993,13 @@
                         <span>GITHUB</span>
                         <a href="https://github.com/amit27-bit" target="_blank" rel="noopener noreferrer">
                             github.com/amit27-bit ↗
+                        </a>
+                    </div>
+
+                    <div class="contact-detail">
+                        <span>LEETCODE</span>
+                        <a href="https://leetcode.com/u/9Bq7Dewv50/" target="_blank" rel="noopener noreferrer">
+                            leetcode.com/u/9Bq7Dewv50 ↗
                         </a>
                     </div>
 
@@ -848,6 +1039,7 @@
             <div class="footer-links">
                 <a href="https://github.com/amit27-bit" target="_blank" rel="noopener noreferrer">GitHub</a>
                 <a href="https://linkedin.com/in/amitr27" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://leetcode.com/u/9Bq7Dewv50/" target="_blank" rel="noopener noreferrer">LeetCode</a>
                 <a href="mailto:amitlrai27@gmail.com">Email</a>
             </div>
 
